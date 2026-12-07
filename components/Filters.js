@@ -1,0 +1,36 @@
+"use client";
+
+import {formatMonth} from "@/lib/helpers";
+import { useRouter } from "next/navigation";
+import { CATEGORIES } from "@/lib/categories";
+
+export default function Filters({months,month, category}){
+  const router = useRouter();
+
+  function handleMonthChange(event){
+    router.push(`/?month=${event.target.value}&category=${category}`);
+  }
+
+  function handleCategoryChange(event){
+    router.push(`/?month=${month}&category=${event.target.value}`);
+  }
+
+
+  return(
+    <div className="filters">
+      <select value={month} onChange={handleMonthChange}>
+        {months.map((month)=> (
+          <option key={month} value={month}>{formatMonth(month)}</option>
+        ))}
+      </select>
+
+      <select value={category} onChange={handleCategoryChange}>
+        <option value="all">All Categories</option>
+        {CATEGORIES.map((name)=>(
+          <option key={name} value={name}>{name}</option>
+        ))}
+      </select>
+    </div>
+  )
+
+}
